@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login Page</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+        }
+
+        .container {
+            background: white;
+            padding: 40px 35px;
+            width: 380px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .container h2 {
+            margin-bottom: 20px;
+            color: #333;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .input-field {
+            margin: 15px 0;
+            width: 100%;
+            position: relative;
+        }
+
+        .input-field input {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #aaa;
+            outline: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .input-field input:focus {
+            border-color: #6e8efb;
+            box-shadow: 0 0 8px rgba(110, 142, 251, 0.4);
+        }
+
+        .btn {
+            width: 100%;
+            background: #6e8efb;
+            border: none;
+            padding: 12px;
+            color: white;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #5573e6;
+        }
+
+        .error {
+            color: red;
+            margin-top: 8px;
+            display: none;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Login</h2>
+    <div class="input-field">
+        <input type="text" id="username" placeholder="Enter Username" />
+    </div>
+    <div class="input-field">
+        <input type="password" id="password" placeholder="Enter Password" />
+    </div>
+    <button class="btn" onclick="login()">Login</button>
+    <p class="error" id="error-msg">Please enter valid credentials!</p>
+</div>
+
+<script>
+    function login() {
+        let user = document.getElementById("username").value;
+        let pass = document.getElementById("password").value;
+        let error = document.getElementById("error-msg");
+
+        if (user === "admin" && pass === "12345") {
+            alert("Login Successful! ✨");
+            error.style.display = "none";
+        } else {
+            error.style.display = "block";
+        }
+    }
+</script>
+
+</body>
+</html>
